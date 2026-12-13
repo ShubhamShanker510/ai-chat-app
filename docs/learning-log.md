@@ -7,3 +7,10 @@ One entry per completed slice. Keep each entry short.
 - **What:** what was built
 - **Why:** the concept or reason behind it
 - **Gotchas:** what was surprising or easy to get wrong
+
+---
+
+### 2026-12-13 — M1.1: PostgreSQL via Docker Compose
+- **What:** Single `db` service (postgres:18-alpine), named volume, localhost-only port 5433, healthcheck
+- **Why:** Reproducible local DB; healthcheck distinguishes "running" from "ready"
+- **Gotchas:** Docker Desktop must be running (pipe error otherwise); a local Postgres held 5432, so we use 5433; POSTGRES_* only apply on first init (empty volume); PG18 volume path is /var/lib/postgresql; `$$` escapes Compose interpolation

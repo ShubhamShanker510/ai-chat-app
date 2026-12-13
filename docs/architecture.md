@@ -35,7 +35,13 @@ keeps `messages` clean and makes usage reporting simple.
 
 ## LLM abstraction
 - `llm/base.py` defines one interface (e.g. `generate()` and `stream()`).
-- One concrete provider implementation selected by `LLM_PROVIDER`.
+- One OpenAI-compatible implementation, configured by `LLM_BASE_URL`, `LLM_API_KEY`
+  and `LLM_MODEL`. Initial provider: NVIDIA free tier
+  (`https://integrate.api.nvidia.com/v1`; dev model `openai/gpt-oss-20b`, main model
+  `meta/llama-3.3-70b-instruct`; model IDs verified via `/v1/models` in Milestone 6).
+  Any OpenAI-compatible provider (Groq, OpenRouter, Ollama) works by changing config only.
+- NVIDIA's free tier is for prototyping (~40 req/min, HTTP 429 when exceeded); a
+  production deployment would switch provider via config.
 - Returns content plus usage metadata so services can write `usage_logs`.
 - Provider-specific errors are mapped to a small set of internal error types.
 - No other module imports a vendor SDK.
@@ -73,9 +79,9 @@ Frontend uses a `fetch`-based stream reader (native `EventSource` cannot send an
 | #  | Goal                                                         |
 |----|--------------------------------------------------------------|
 | 0  | Repo foundation: git, docs, CLAUDE.md, env template          |
-| 1  | Postgres (Docker Compose) + FastAPI skeleton + `/health`     |
+| 1  | Postgres (Docker Compose) + FastAPI skeleton + `/health` (app only) |
 | 2  | Async fundamentals (concepts + small exercises)              |
-| 3  | SQLAlchemy async + Alembic + `users` table                   |
+| 3  | SQLAlchemy async + Alembic + `users` table + DB check in `/health` |
 | 4  | Auth: register, login, access JWT, protected route           |
 | 5  | Conversations + messages CRUD                                |
 | 6  | LLM abstraction + normal (non-streaming) chat + usage_logs   |

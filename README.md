@@ -16,6 +16,7 @@ Milestone 0: project foundation. No application code yet.
 ## Docs
 - [Architecture](docs/architecture.md)
 - [Learning log](docs/learning-log.md)
+- [Day 1](docs/daily/day-01.md)
 
 ## Setup
 _Added as each milestone introduces runnable pieces._
