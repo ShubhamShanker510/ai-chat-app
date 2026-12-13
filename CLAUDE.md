@@ -40,4 +40,12 @@ JWT auth | external LLM via `app/llm/` abstraction | SSE streaming
 - Chat: plain text responses before structured JSON output.
 
 ## Commands
-_Added as they become real (run, test, lint, migrate)._
+Database (repo root; Docker Desktop must be running; host port 5433):
+- `docker compose up -d` / `docker compose ps` / `docker compose down`
+- `docker compose exec db psql -U aichat -d aichat`
+
+Backend (run from `backend/`):
+- `uv sync` — install deps from `uv.lock`
+- `uv run uvicorn app.main:app --reload` — dev server on :8000 (`/health`, `/docs`)
+- `uv run pytest` — tests
+- `uv run ruff check .` and `uv run ruff format .` — lint / format

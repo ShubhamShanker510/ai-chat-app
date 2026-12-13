@@ -11,7 +11,7 @@ An AI chat application built as a learning-first project, following production-q
 - **Streaming:** Server-Sent Events (SSE)
 
 ## Status
-Milestone 0: project foundation. No application code yet.
+Milestone 1 complete: PostgreSQL in Docker, FastAPI skeleton with `/health`.
 
 ## Docs
 - [Architecture](docs/architecture.md)
@@ -19,6 +19,23 @@ Milestone 0: project foundation. No application code yet.
 - [Day 1](docs/daily/day-01.md)
 
 ## Setup
-_Added as each milestone introduces runnable pieces._
+Prerequisites: Docker Desktop, Python 3.13+, [uv](https://docs.astral.sh/uv/).
 
-1. Copy `.env.example` to `.env` and fill in values.
+1. Copy `.env.example` to `.env` and fill in values (change the passwords).
+2. Start the database (from the repo root):
+   ```bash
+   docker compose up -d
+   docker compose ps        # wait for "healthy"
+   ```
+3. Run the backend:
+   ```bash
+   cd backend
+   uv sync
+   uv run uvicorn app.main:app --reload
+   ```
+   Open http://127.0.0.1:8000/health and http://127.0.0.1:8000/docs.
+4. Run tests and lint (from `backend/`):
+   ```bash
+   uv run pytest
+   uv run ruff check .
+   ```
