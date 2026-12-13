@@ -27,12 +27,12 @@ minimal FastAPI app with a tested `/health` endpoint.
 
 ### Part A — Finish Milestone 0
 - [x] **A1.** Third-party skills: **deferred.** ui-ux-pro-max (core skill only, project-scoped)
-      at Milestone 8; graphify (skill only, no hooks) around Milestone 5; ECC bundle skipped.
+      at Milestone 7; graphify (skill only, no hooks) around Milestone 4; ECC bundle skipped.
 - [x] **A2.** Default port: **5433** in `.env.example` and the compose fallback.
 - [x] **A3.** LLM provider: **NVIDIA free tier** (OpenAI-compatible,
       `LLM_BASE_URL=https://integrate.api.nvidia.com/v1`). Dev model `openai/gpt-oss-20b`,
-      main model `meta/llama-3.3-70b-instruct`; IDs verified in Milestone 6. Free tier is for
-      prototyping only (~40 req/min). Add `LLM_BASE_URL` to your own `.env` before Milestone 6.
+      main model `meta/llama-3.3-70b-instruct`; IDs verified in Milestone 5. Free tier is for
+      prototyping only (~40 req/min). Add `LLM_BASE_URL` to your own `.env` before Milestone 5.
 
 ### Part B — Milestone 1.1: PostgreSQL in Docker
 - [x] **B1.** Start Docker Desktop; check with `docker version` (server 29.0.1).
@@ -64,8 +64,7 @@ Built:
 - [x] **C8.** Learning-log entry for M1.2
 - [x] **C9.** Commit → `d07b66b`
 
-> The database check in `/health` is deferred to Milestone 3. Async fundamentals
-> (Milestone 2) come first.
+> The database check in `/health` is part of Milestone 2 (async database layer).
 
 ## Definition of done for today
 - [x] Postgres container shows as healthy on port 5433 and `psql` answers
@@ -75,7 +74,7 @@ Built:
 - [x] All work committed; `git status` is clean
 
 ## Not today
-Async lessons (Milestone 2), SQLAlchemy and Alembic (Milestone 3), auth, LLM work, frontend.
+Async database layer (Milestone 2), auth, LLM work, frontend.
 
 ## Notes
 - Never commit `.env`. Claude does not read it.
@@ -93,6 +92,6 @@ Commits: `ad5fdb3`, `d07b66b`, plus this completion commit.
   to switch the dev dependency.
 - Git converts LF to CRLF on this machine. Consider adding a `.gitattributes` file to fix
   line endings.
-- Add `LLM_BASE_URL` to your own `.env` and get an NVIDIA API key before Milestone 6.
+- Add `LLM_BASE_URL` to your own `.env` and get an NVIDIA API key before Milestone 5.
 
-**Next:** [Part 2: Async Python Fundamentals](day-01-part-2-async-fundamentals.md) (Milestone 2).
+**Next:** [Part 2: Async Database Layer](day-01-part-2-async-database-layer.md) (Milestone 2).

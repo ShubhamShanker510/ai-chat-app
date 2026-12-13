@@ -17,8 +17,8 @@ JWT auth | external LLM via `app/llm/` abstraction | SSE streaming
 - `docs/` — architecture, decisions/, learning-log
 
 ## Learning-first rules
-1. Before writing code, explain each concept concisely and state where it is used in this
-   project. The developer learns the concepts; Claude writes the code.
+1. Learn by building: teach each concept inside real project code at the point it is needed,
+   stating where it is used. No standalone exercises or demo code. Claude writes the code.
 2. Propose a plan (files + changes) and wait for approval before writing.
 3. Implement one small, testable vertical slice at a time. Prefer small changes,
    but don't enforce an arbitrary line limit. Avoid speculative features.
@@ -39,7 +39,7 @@ JWT auth | external LLM via `app/llm/` abstraction | SSE streaming
 
 ## Current sequencing constraints
 - Auth: access JWT only until refresh tokens are explicitly started.
-- Async: concepts are taught before async DB/LLM code is written.
+- Async: concepts are taught while building the first async features (database layer).
 - Chat: plain text responses before structured JSON output.
 
 ## Commands

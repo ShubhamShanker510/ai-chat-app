@@ -38,7 +38,7 @@ keeps `messages` clean and makes usage reporting simple.
 - One OpenAI-compatible implementation, configured by `LLM_BASE_URL`, `LLM_API_KEY`
   and `LLM_MODEL`. Initial provider: NVIDIA free tier
   (`https://integrate.api.nvidia.com/v1`; dev model `openai/gpt-oss-20b`, main model
-  `meta/llama-3.3-70b-instruct`; model IDs verified via `/v1/models` in Milestone 6).
+  `meta/llama-3.3-70b-instruct`; model IDs verified via `/v1/models` in Milestone 5).
   Any OpenAI-compatible provider (Groq, OpenRouter, Ollama) works by changing config only.
 - NVIDIA's free tier is for prototyping (~40 req/min, HTTP 429 when exceeded); a
   production deployment would switch provider via config.
@@ -76,19 +76,21 @@ Frontend uses a `fetch`-based stream reader (native `EventSource` cannot send an
 2. Later: refresh tokens, rotation, logout/revocation.
 
 ## Milestones
-| #  | Goal                                                         |
-|----|--------------------------------------------------------------|
-| 0  | Repo foundation: git, docs, CLAUDE.md, env template          |
-| 1  | Postgres (Docker Compose) + FastAPI skeleton + `/health` (app only) |
-| 2  | Async fundamentals (concepts + small exercises)              |
-| 3  | SQLAlchemy async + Alembic + `users` table + DB check in `/health` |
-| 4  | Auth: register, login, access JWT, protected route           |
-| 5  | Conversations + messages CRUD                                |
-| 6  | LLM abstraction + normal (non-streaming) chat + usage_logs   |
-| 7  | SSE streaming                                                |
-| 8  | React frontend: login, chat, streaming UI                    |
-| 9  | Structured JSON responses                                    |
-| 10 | Refresh tokens, hardening, tests, deployment prep            |
+Every milestone is a build step. Concepts are learned while building it, inside real
+project code; there are no standalone exercises.
+
+| # | Build | Concepts learned while building |
+|---|---|---|
+| 0 | Repo foundation: git, docs, CLAUDE.md, env template | Git hygiene, environment config |
+| 1 | Postgres (Docker Compose) + FastAPI skeleton + `/health` (app only) | Containers, ASGI, typed settings |
+| 2 | Async DB layer: SQLAlchemy + Alembic + `users` table + DB check in `/health` | async/await, event loop, `async with`, lifespan, connection pooling, ORM mapping, migrations, transactions |
+| 3 | Auth: register, login, access JWT, protected route | Password hashing, JWT, FastAPI dependencies |
+| 4 | Conversations + messages CRUD | Relationships, pagination, service layer |
+| 5 | LLM adapter + normal (non-streaming) chat + `usage_logs` | Async HTTP client, timeouts, error mapping |
+| 6 | SSE streaming | Async generators, cancellation, client disconnects |
+| 7 | React frontend: login, chat, streaming UI | Vite, fetch streaming, auth state |
+| 8 | Structured JSON responses | Schemas for LLM output, validation |
+| 9 | Refresh tokens, hardening, tests, deployment prep | Token rotation, CI, production config |
 
 ## Decisions
 Significant decisions are recorded as short ADRs in `docs/decisions/`.

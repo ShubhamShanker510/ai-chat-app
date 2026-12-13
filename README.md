@@ -11,15 +11,14 @@ An AI chat application built as a learning-first project, following production-q
 - **Streaming:** Server-Sent Events (SSE)
 
 ## Status
-Milestone 2 complete: PostgreSQL in Docker, FastAPI skeleton with `/health`, async
-fundamentals. Next: Milestone 3 (SQLAlchemy + Alembic).
+Milestone 1 complete: PostgreSQL in Docker, FastAPI skeleton with `/health`.
+Next: Milestone 2 (async database layer: SQLAlchemy + Alembic).
 
 ## Docs
 - [Architecture](docs/architecture.md)
 - [Learning log](docs/learning-log.md)
 - [Day 1, Part 1: Foundation & Backend Skeleton](docs/daily/day-01.md)
-- [Day 1, Part 2: Async Python Fundamentals](docs/daily/day-01-part-2-async-fundamentals.md)
-- [Async exercises (Milestone 2)](learning/m2-async/README.md)
+- [Day 1, Part 2: Async Database Layer](docs/daily/day-01-part-2-async-database-layer.md)
 
 ## Setup
 Prerequisites: Docker Desktop, Python 3.13+, [uv](https://docs.astral.sh/uv/).
