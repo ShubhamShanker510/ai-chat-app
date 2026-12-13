@@ -1,4 +1,6 @@
-# Day 1 — 2026-12-13 ✅ Completed
+# Day 1 — Part 1: Foundation & Backend Skeleton ✅ Completed
+
+**Date:** 2026-12-13
 
 **Goal:** Close Milestone 0 and complete Milestone 1: PostgreSQL running in Docker, plus a
 minimal FastAPI app with a tested `/health` endpoint.
@@ -93,6 +95,4 @@ Commits: `ad5fdb3`, `d07b66b`, plus this completion commit.
   line endings.
 - Add `LLM_BASE_URL` to your own `.env` and get an NVIDIA API key before Milestone 6.
 
-**First task for Day 2:** Milestone 2, async fundamentals. Concepts and small exercises:
-the event loop, `async`/`await`, coroutines vs threads, and why FastAPI, SQLAlchemy and LLM
-calls benefit from async.
+**Next:** [Part 2: Async Python Fundamentals](day-01-part-2-async-fundamentals.md) (Milestone 2).

@@ -17,14 +17,17 @@ JWT auth | external LLM via `app/llm/` abstraction | SSE streaming
 - `docs/` — architecture, decisions/, learning-log
 
 ## Learning-first rules
-1. Explain the concept briefly (5–10 lines) before implementing it.
+1. Before writing code, explain each concept concisely and state where it is used in this
+   project. The developer learns the concepts; Claude writes the code.
 2. Propose a plan (files + changes) and wait for approval before writing.
 3. Implement one small, testable vertical slice at a time. Prefer small changes,
    but don't enforce an arbitrary line limit. Avoid speculative features.
-4. Annotate only non-obvious lines; explain trade-offs when choosing an approach.
+4. Comment only non-obvious lines; explain trade-offs when choosing an approach. After
+   implementing, walk through what the code does and why.
 5. Verify each step (test, curl, or browser) before moving on.
 6. After each slice, suggest a 3-line entry for `docs/learning-log.md`.
 7. Never install dependencies or run migrations without asking.
+8. Keep all documentation, commit messages and communication professional and concise.
 
 ## Engineering rules
 - Modular, but no abstraction without a current need.
