@@ -1,11 +1,11 @@
-# Day 1 — 2026-12-13
+# Day 1 — 2026-12-13 ✅ Completed
 
 **Goal:** Close Milestone 0 and complete Milestone 1: PostgreSQL running in Docker, plus a
 minimal FastAPI app with a tested `/health` endpoint.
 
-## Where we are
+## Where we started
 
-### Done
+### Done before today's tasks
 - [x] Architecture, learning-first workflow and folder structure agreed
 - [x] Isolated git repo (`ai-chat-api/`), separate from the home-directory repo
 - [x] Foundation files committed (`e1920c2`): `.gitignore`, `.env.example`, `README.md`,
@@ -40,38 +40,37 @@ minimal FastAPI app with a tested `/health` endpoint.
 - [x] **B4.** Run `docker compose exec db psql -U aichat -d aichat -c "select version();"`
       → PostgreSQL 18.7.
 - [x] **B5.** Learning-log entry for M1.1.
-- [x] **B6.** Commit `docker-compose.yml` and `.env.example`.
+- [x] **B6.** Commit `docker-compose.yml` and `.env.example` → `ad5fdb3`.
 
 ### Part C — Milestone 1.2: FastAPI skeleton
-Concepts first (short explanation before any code):
-- What ASGI is, and how uvicorn runs FastAPI
-- How a FastAPI route works: path operation, return value, then JSON
-- How `pydantic-settings` loads config from environment variables / `.env`
-- What `uv` does: virtual environment, `pyproject.toml`, lockfile
+Concepts covered first:
+- [x] What ASGI is, and how uvicorn runs FastAPI
+- [x] How a FastAPI route works: path operation, return value, then JSON
+- [x] How `pydantic-settings` loads config from environment variables / `.env`
+- [x] What `uv` does: virtual environment, `pyproject.toml`, lockfile
 
-Then build:
-- [ ] **C1.** Agree on the dependency list (installing needs your approval):
-      runtime `fastapi`, `uvicorn[standard]`, `pydantic-settings`;
+Built:
+- [x] **C1.** Dependencies approved: runtime `fastapi`, `uvicorn[standard]`, `pydantic-settings`;
       dev `pytest`, `httpx`, `ruff`
-- [ ] **C2.** Set up `backend/` with `uv` (`pyproject.toml`, `uv.lock`, `.venv`)
-- [ ] **C3.** `backend/app/core/config.py`: a `Settings` class that reads `APP_ENV` and similar
-- [ ] **C4.** `backend/app/main.py`: the app plus `GET /health` → `{"status": "ok", "env": ...}`
-- [ ] **C5.** `backend/tests/test_health.py`: test `/health` with FastAPI's `TestClient`
-- [ ] **C6.** Verify: `uv run uvicorn app.main:app --reload`, then open `/health` in a browser and
-      `/docs` (Swagger UI); `uv run pytest` passes; `uv run ruff check .` is clean
-- [ ] **C7.** Fill in the "Commands" section of `CLAUDE.md` and "Setup" in `README.md`
-- [ ] **C8.** Learning-log entry for M1.2
-- [ ] **C9.** Commit
+- [x] **C2.** `backend/` set up with `uv` (`pyproject.toml`, `uv.lock`, `.venv`), Python 3.13.5
+- [x] **C3.** `backend/app/core/config.py`: `Settings` (`app_env`), cached `get_settings()`
+- [x] **C4.** `backend/app/main.py`: `GET /health` → `{"status": "ok", "env": "development"}`
+- [x] **C5.** `backend/tests/test_health.py`: TestClient test
+- [x] **C6.** Verified: `pytest` 1 passed; `ruff check` and `ruff format --check` clean;
+      live server `/health` 200 and `/docs` 200
+- [x] **C7.** `CLAUDE.md` "Commands" and `README.md` "Setup"/"Status" filled in
+- [x] **C8.** Learning-log entry for M1.2
+- [x] **C9.** Commit → `d07b66b`
 
 > The database check in `/health` is deferred to Milestone 3. Async fundamentals
 > (Milestone 2) come first.
 
 ## Definition of done for today
-- Postgres container shows as healthy on port 5433 and `psql` answers
-- `GET /health` returns 200 locally and the test passes
-- `CLAUDE.md` and `README.md` list the real commands
-- Learning log has entries for M1.1 and M1.2
-- All work committed; `git status` is clean
+- [x] Postgres container shows as healthy on port 5433 and `psql` answers
+- [x] `GET /health` returns 200 locally and the test passes
+- [x] `CLAUDE.md` and `README.md` list the real commands
+- [x] Learning log has entries for M1.1 and M1.2
+- [x] All work committed; `git status` is clean
 
 ## Not today
 Async lessons (Milestone 2), SQLAlchemy and Alembic (Milestone 3), auth, LLM work, frontend.
@@ -83,4 +82,17 @@ Async lessons (Milestone 2), SQLAlchemy and Alembic (Milestone 3), auth, LLM wor
 - If the local Windows Postgres starts again, it competes for 5432. That's why we use 5433.
 
 ## End-of-day summary
-_Fill in at the end of the session: what was done, what's blocked, and the first task for Day 2._
+**Done:** Milestone 0 closed (all decisions recorded) and Milestone 1 complete. PostgreSQL 18.7
+runs healthy in Docker on port 5433, and the FastAPI backend serves a tested `/health` endpoint.
+Commits: `ad5fdb3`, `d07b66b`, plus this completion commit.
+
+**Open items (not blocking):**
+- pytest warns that Starlette's `TestClient` wants `httpx2` instead of `httpx`. Decide whether
+  to switch the dev dependency.
+- Git converts LF to CRLF on this machine. Consider adding a `.gitattributes` file to fix
+  line endings.
+- Add `LLM_BASE_URL` to your own `.env` and get an NVIDIA API key before Milestone 6.
+
+**First task for Day 2:** Milestone 2, async fundamentals. Concepts and small exercises:
+the event loop, `async`/`await`, coroutines vs threads, and why FastAPI, SQLAlchemy and LLM
+calls benefit from async.
