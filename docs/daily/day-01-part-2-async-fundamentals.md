@@ -1,10 +1,10 @@
-# Day 1 — Part 2: Async Python Fundamentals (Milestone 2)
+# Day 1 — Part 2: Async Python Fundamentals (Milestone 2) ✅ Completed
 
 | | |
 |---|---|
 | **Date** | 2026-12-13 |
 | **Milestone** | 2: Async fundamentals |
-| **Status** | Planned |
+| **Status** | Completed |
 | **Previous** | [Part 1: Foundation & Backend Skeleton](day-01.md) |
 
 ## Objective
@@ -29,40 +29,37 @@ upcoming milestones:
 
 ## Prerequisites
 - [x] Part 1 complete (`a024adc`)
-- [x] Backend environment set up with `uv`; `httpx` is already a dev dependency
+- [x] Backend environment set up with `uv`
 
 ## Part A — Housekeeping (items left from Part 1)
-- [ ] **A1.** Push to GitHub. Decide whether to rename `master` to `main`, then run
-      `git push -u origin <branch>` (remote: `ShubhamShanker510/ai-chat-app`).
-- [ ] **A2.** Add `.gitattributes` (`* text=auto eol=lf`) to standardise line endings, then
-      renormalise.
-- [ ] **A3.** Resolve the pytest deprecation warning: test whether replacing the `httpx` dev
-      dependency with `httpx2` removes it; keep whichever is clean.
+- [x] **A1.** Push to GitHub: branch renamed to `main` and pushed to
+      `origin` (`ShubhamShanker510/ai-chat-app`).
+- [x] **A2.** `.gitattributes` (`* text=auto eol=lf`) added; all text files verified as LF
+      → `9e2b275`.
+- [x] **A3.** Dev dependency `httpx` replaced with `httpx2`; pytest warning removed
+      → `362fd63`.
 
 ## Part B — Learning modules
 For each module, Claude explains the concept and its role in this project, writes a complete,
 commented exercise, runs it, and walks through the output. The focus for the developer is
 understanding the concept, not writing the code.
 
-| # | Module | Key ideas | Exercise |
+| # | Module | Exercise | Measured result |
 |---|---|---|---|
-| B1 | Concurrency models | Sequential vs concurrent vs parallel; I/O-bound vs CPU-bound; why async fits web APIs | (concept only) |
-| B2 | Coroutines and the event loop | `async def`, `await`, `asyncio.run`; a coroutine runs only when awaited | `ex01_coroutines.py` |
-| B3 | Running work concurrently | `asyncio.gather`, `asyncio.create_task`, `asyncio.TaskGroup`; measuring speed-ups | `ex02_concurrency.py` |
-| B4 | Blocking the loop | `time.sleep` vs `asyncio.sleep`; `asyncio.to_thread` for blocking code | `ex03_blocking.py` |
-| B5 | Timeouts and cancellation | `asyncio.timeout`, `CancelledError`, cleanup in `finally` | `ex04_timeouts.py` |
-| B6 | Async generators and context managers | `async for`, `async with`; simulate a token stream | `ex05_stream.py` |
-| B7 | Async in FastAPI | `def` routes run in a threadpool, `async def` routes run on the loop; when to use each | `ex06_fastapi_demo.py` + load test with `httpx.AsyncClient` |
+| B1 | Concurrency models | (concept only) | — |
+| B2 | Coroutines and the event loop | `ex01_coroutines.py` | 3 sequential 1s awaits: 3.03s |
+| B3 | Running work concurrently | `ex02_concurrency.py` | 3 × 1s concurrently: 1.01s; failing TaskGroup cancelled peers at 0.51s |
+| B4 | Blocking the loop | `ex03_blocking.py` | Heartbeat gap 1.12s (blocking) vs 0.22s (`to_thread`) |
+| B5 | Timeouts and cancellation | `ex04_timeouts.py` | Timeout at 0.51s; cancelled task saved partial output in `finally` |
+| B6 | Async generators and context managers | `ex05_stream.py` | Disconnect after 3 tokens saved as `incomplete`; session and stream closed |
+| B7 | Async in FastAPI | `ex06_fastapi_demo.py` | 5 requests: `def` 1.07s, blocking `async def` 5.02s, non-blocking `async def` 1.02s |
 
-Exercise files live in `learning/m2-async/`, with a short `README.md` explaining how to run them:
-`uv run --project backend python learning/m2-async/ex01_coroutines.py`
+All exercises are in `learning/m2-async/` (see its `README.md`) → `1982834`.
 
 ## Part C — Consolidation
-- [ ] **C1.** Concept review: go through the self-check questions with Claude; Claude records
-      the agreed answers in the learning log.
-- [ ] **C2.** Learning-log entry for M2.
-- [ ] **C3.** Commit: `docs(learning): add milestone 2 async exercises` (plus housekeeping
-      commits from Part A).
+- [x] **C1.** Concept review: self-check answers recorded in the learning log.
+- [x] **C2.** Learning-log entry for M2.
+- [x] **C3.** Work committed and pushed.
 
 ### Self-check questions
 1. What does the event loop do while a coroutine is waiting on `await`?
@@ -71,15 +68,30 @@ Exercise files live in `learning/m2-async/`, with a short `README.md` explaining
 4. What happens to a running task when it is cancelled, and where does cleanup belong?
 5. How would an async generator let us send LLM tokens to the browser as they arrive?
 
+Answers: see the M2 entry in [`docs/learning-log.md`](../learning-log.md).
+
 ## Definition of done
-- [ ] All six exercises run and the measured timings match expectations
-- [ ] Self-check questions reviewed and answers recorded in the learning log
-- [ ] Housekeeping items A1–A3 resolved
-- [ ] Work committed; `git status` clean
+- [x] All six exercises run and the measured timings match expectations
+- [x] Self-check questions reviewed and answers recorded in the learning log
+- [x] Housekeeping items A1–A3 resolved
+- [x] Work committed; `git status` clean
 
 ## Next
 **Milestone 3:** SQLAlchemy 2.0 (async) + Alembic + `users` table, plus the database check in
 `/health`.
 
 ## Session summary
-_Completed at the end of the session: outcomes, issues, and next steps._
+**Outcome:** Milestone 2 complete. Repository housekeeping finished (GitHub remote, LF line
+endings, clean test run). Six async exercises demonstrate, with measured timings, every async
+pattern the backend will use.
+
+**Key rules carried forward:**
+- Use only non-blocking, awaited I/O inside `async def`; use `def` or `asyncio.to_thread` for
+  sync-only code.
+- Bound external calls with timeouts; put cleanup in `finally`; re-raise `CancelledError`.
+- Stream with async generators and close them explicitly on early exit.
+
+**Open items:** None.
+
+**Next session:** Milestone 3: async SQLAlchemy engine and session, Alembic setup, `users`
+model and first migration, database check in `/health`.
